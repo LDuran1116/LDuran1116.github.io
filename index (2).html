@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Luis Eduardo Duran | Engineering Portfolio</title>
+<meta name="claude:search" content="Personal engineering portfolio for Luis Eduardo Duran, an Iowa State aerospace and mechanical engineering student. Browse project sections for SolidWorks, CATIA, Python, MATLAB, and ANSYS and CFD, plus certifications and a coursework list. Looks like a clean drafting sheet with an airfoil drawing in the header.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#eef1f4; --panel:#ffffff; --ink:#14233b; --muted:#53627a;
+  --rule:#c4cdd9; --accent:#d9480f; --accent-ink:#ffffff;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --paper:#0f1a2b; --panel:#16253b; --ink:#e8eef7; --muted:#9db0c9;
+    --rule:#2c3f5c; --accent:#ff8a4c; --accent-ink:#0f1a2b; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --paper:#0f1a2b; --panel:#16253b; --ink:#e8eef7; --muted:#9db0c9;
+  --rule:#2c3f5c; --accent:#ff8a4c; --accent-ink:#0f1a2b; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(72px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1.0625rem/1.6 "Source Sans 3",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+h1,h2,h3{font-family:"Barlow Semi Condensed","Arial Narrow",sans-serif;line-height:1.1;margin:0}
+
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--paper);z-index:10}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--rule)}
+nav .in{max-width:1080px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:24px;height:56px}
+nav .brand{font:700 1.25rem "Barlow Semi Condensed",sans-serif;text-decoration:none;white-space:nowrap}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px;overflow-x:auto;flex:1;scrollbar-width:none}
+nav ul::-webkit-scrollbar{display:none}
+nav li a{display:block;padding:8px 12px;text-decoration:none;color:var(--muted);font-weight:600;font-size:.97rem;white-space:nowrap;border-radius:6px}
+nav li a:hover{color:var(--ink);background:var(--panel)}
+
+/* hero */
+.hero{max-width:1080px;margin:0 auto;padding:56px 20px 48px;display:grid;grid-template-columns:1.1fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2.8rem,7vw,5rem);font-weight:700;letter-spacing:-.01em}
+.hero .role{font:600 1.35rem "Barlow Semi Condensed",sans-serif;margin:16px 0 4px}
+.hero p{margin:0;color:var(--muted);max-width:46ch}
+.hero .cta{display:inline-block;margin-top:28px;padding:12px 22px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;border-radius:6px}
+.hero .cta:hover{filter:brightness(1.08)}
+.drawing{width:100%;height:auto;color:var(--ink)}
+.drawing .guide{stroke:var(--rule);stroke-width:1;fill:none}
+.drawing .foil{stroke:var(--ink);stroke-width:2.5;fill:var(--panel)}
+.drawing .chord{stroke:var(--accent);stroke-width:2;stroke-dasharray:7 5;fill:none}
+.drawing text{fill:var(--muted);font:600 13px "Source Sans 3",sans-serif}
+.drawing .flow{stroke:var(--accent);stroke-width:1.8;fill:none;stroke-dasharray:6 8;animation:flow 2.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-56}}
+@media (prefers-reduced-motion:reduce){.drawing .flow{animation:none}html{scroll-behavior:auto}}
+
+/* sections */
+main{max-width:1080px;margin:0 auto;padding:0 20px 80px}
+section{display:grid;grid-template-columns:220px 1fr;gap:20px 40px;padding:44px 0;border-top:1px solid var(--rule)}
+section>header h2{font-size:2rem;font-weight:700}
+section>header p{margin:8px 0 0;color:var(--muted);font-size:.97rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:20px}
+.card h3{font-size:1.3rem;margin-bottom:6px}
+.card p{margin:0;color:var(--muted);font-size:.98rem}
+.card .tags{margin-top:12px;font-size:.88rem;font-weight:600;color:var(--accent)}
+.card a.more{display:inline-block;margin-top:12px;font-weight:600}
+.empty{border:1.5px dashed var(--rule);border-radius:8px;padding:22px;color:var(--muted)}
+.empty strong{display:block;color:var(--ink);margin-bottom:4px}
+
+.courses{list-style:none;margin:0;padding:0}
+.courses li{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:12px 0;border-bottom:1px solid var(--rule)}
+.courses li:first-child{border-top:1px solid var(--rule)}
+.courses .code{font-weight:600;color:var(--accent)}
+.courses a{text-decoration-color:var(--accent);text-underline-offset:3px;text-decoration-thickness:2px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin:0}
+.facts div{background:var(--panel);border:1px solid var(--rule);border-radius:8px;padding:16px 18px}
+.facts dt{color:var(--muted);font-size:.9rem}
+.facts dd{margin:2px 0 0;font:600 1.2rem "Barlow Semi Condensed",sans-serif}
+.chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start}
+.chips li{background:var(--panel);border:1px solid var(--rule);border-radius:999px;padding:6px 16px;font-weight:600}
+footer{max-width:1080px;margin:0 auto;padding:24px 20px 40px;border-top:1px solid var(--rule);color:var(--muted);font-size:.95rem}
+
+@media (max-width:820px){
+  .hero{grid-template-columns:1fr;padding-top:36px}
+  section{grid-template-columns:1fr;gap:16px}
+  .courses li{grid-template-columns:90px 1fr}
+}
+</style>
+</head>
+<body>
+<nav aria-label="Main">
+  <div class="in">
+    <a class="brand" href="#top">L. E. Duran</a>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#solidworks">SolidWorks</a></li>
+      <li><a href="#catia">CATIA</a></li>
+      <li><a href="#python">Python</a></li>
+      <li><a href="#java">Java</a></li>
+      <li><a href="#matlab">MATLAB</a></li>
+      <li><a href="#ansys">ANSYS &amp; CFD</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#coursework">Coursework</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div>
+    <h1>Luis Eduardo Duran</h1>
+    <p class="role">Aerospace and Mechanical Engineering</p>
+    <p>Iowa State University, class of 2029. This site collects my engineering projects, from CAD models to simulations and code.</p>
+    <a class="cta" href="#solidworks">Browse projects</a>
+  </div>
+  <svg class="drawing" viewBox="0 0 460 260" role="img" aria-label="Line drawing of an airfoil cross-section with airflow lines">
+    <path class="guide" d="M20 130H440M230 20V240"/>
+    <path class="flow" d="M10 70C120 60 210 40 300 62S420 90 455 84"/>
+    <path class="flow" d="M10 190C120 196 210 206 300 192S420 172 455 176" style="animation-delay:-1.2s"/>
+    <path class="foil" d="M60 134C90 98 170 80 250 90C330 100 390 122 410 130C390 140 330 154 250 158C170 162 90 160 60 134Z"/>
+    <path class="chord" d="M60 134H410"/>
+    <text x="64" y="156">leading edge</text>
+    <text x="326" y="178">trailing edge</text>
+    <text x="196" y="116">chord line</text>
+  </svg>
+</header>
+
+<main>
+  <section id="about">
+    <header><h2>About</h2></header>
+    <dl class="facts">
+      <div><dt>Name</dt><dd>Luis Eduardo Duran</dd></div>
+      <div><dt>Major</dt><dd>Aerospace and Mechanical Engineering</dd></div>
+      <div><dt>School</dt><dd>Iowa State University</dd></div>
+      <div><dt>Class of</dt><dd>2029</dd></div>
+    </dl>
+  </section>
+
+  <section id="projects">
+    <header><h2>Projects</h2><p>Research and engineering work.</p></header>
+    <div class="grid" data-key="projects"></div>
+  </section>
+
+  <section id="skills">
+    <header><h2>Skills</h2><p>Tools and methods I use.</p></header>
+    <ul class="chips">
+      <li>Python</li>
+      <li>Java</li>
+      <li>MATLAB</li>
+      <li>C</li>
+      <li>LaTeX</li>
+      <li>Overleaf</li>
+      <li>Research</li>
+    </ul>
+  </section>
+
+  <section id="solidworks">
+    <header><h2>SolidWorks</h2><p>Parts, assemblies, and drawings.</p></header>
+    <div class="grid" data-key="solidworks"></div>
+  </section>
+
+  <section id="catia">
+    <header><h2>CATIA</h2><p>Surface and solid modeling.</p></header>
+    <div class="grid" data-key="catia"></div>
+  </section>
+
+  <section id="python">
+    <header><h2>Python</h2><p>Analysis, automation, and scripts.</p></header>
+    <div class="grid" data-key="python"></div>
+  </section>
+
+  <section id="java">
+    <header><h2>Java</h2><p>Object-oriented programs and coursework.</p></header>
+    <div class="grid" data-key="java"></div>
+  </section>
+
+  <section id="matlab">
+    <header><h2>MATLAB</h2><p>Numerical models and simulations.</p></header>
+    <div class="grid" data-key="matlab"></div>
+  </section>
+
+  <section id="ansys">
+    <header><h2>ANSYS &amp; CFD</h2><p>Structural analysis and fluid flow simulations.</p></header>
+    <div class="grid" data-key="ansys"></div>
+  </section>
+
+  <section id="certifications">
+    <header><h2>Certifications</h2><p>Credentials and completed training.</p></header>
+    <div class="grid" data-key="certifications"></div>
+  </section>
+
+  <section id="coursework">
+    <header><h2>Coursework</h2><p>Current and completed classes.</p></header>
+    <ul class="courses">
+      <li><span class="code">AERE 1600</span><span><a href="https://github.com/LDuran1116/AERE1600-Fall-2025" rel="noopener">Introduction to Aerospace Engineering with Computer Applications</a></span></li>
+      <li><span class="code">AERE 1610</span><span><a href="https://github.com/LDuran1116/AERE1610Spring2026" rel="noopener">Numerical, Graphical, and Laboratory Techniques for Aerospace Engineering</a></span></li>
+      <li><span class="code">AERE 2610</span><span>Aircraft Performance and Design</span></li>
+      <li><span class="code">AERE 3110</span><span>Aerodynamics I: Incompressible Flow</span></li>
+      <li><span class="code">AERE 3550</span><span>Aircraft Flight Dynamics and Control</span></li>
+      <li><span class="code">CE 2740</span><span>Engineering Statics</span></li>
+      <li><span class="code">CHEM 1670</span><span>General Chemistry for Engineering</span></li>
+      <li><span class="code">COMS 2770</span><span><a href="https://github.com/LDuran1116/COMS2270-Summer-2026" rel="noopener">Object-Oriented Programming with Java</a></span></li>
+      <li><span class="code">EE 2010</span><span><a href="https://github.com/LDuran1116/EE201-Fall2026" rel="noopener">Electric Circuits</a></span></li>
+      <li><span class="code">EE 2320</span><span>Engineering Ethics</span></li>
+      <li><span class="code">EE 4480</span><span>Introduction to AC Circuits and Motors</span></li>
+      <li><span class="code">EM 3240</span><span>Mechanics of Materials</span></li>
+      <li><span class="code">ENGL 3140</span><span>Technical Communication</span></li>
+      <li><span class="code">MATE 2730</span><span>Principles of Materials Science and Engineering</span></li>
+      <li><span class="code">MATH 2070</span><span>Matrices and Linear Algebra</span></li>
+      <li><span class="code">MATH 2650</span><span>Calculus III</span></li>
+      <li><span class="code">MATH 2670</span><span>Differential Equations</span></li>
+      <li><span class="code">ME 1700</span><span>Engineering Graphics and Design</span></li>
+      <li><span class="code">ME 2310</span><span>Engineering Thermodynamics I</span></li>
+      <li><span class="code">ME 3450</span><span>Engineering Dynamics</span></li>
+      <li><span class="code">PHYS 2310</span><span>Classical Physics I: Mechanics</span></li>
+      <li><span class="code">STAT 3005</span><span>Engineering Statistics</span></li>
+    </ul>
+  </section>
+
+  <section id="contact">
+    <header><h2>Contact</h2></header>
+    <div>
+      <p style="margin:0 0 8px">Email me, connect on LinkedIn, or find my code on GitHub.</p>
+      <a href="mailto:lduran211120062@gmail.com">Email: lduran211120062@gmail.com</a><br>
+      <a href="https://www.linkedin.com/in/luis-duran-340211234/" rel="noopener">LinkedIn: luis-duran-340211234</a><br>
+      <a href="https://github.com/LDuran1116" rel="noopener">GitHub: LDuran1116</a>
+    </div>
+  </section>
+</main>
+
+<footer>Luis Eduardo Duran, Iowa State University</footer>
+
+<script>
+/* Add projects here. Each entry: {title, description, tags, link}. */
+var projects = {
+  projects: [
+    {title: 'PiRAN research paper', description: 'Research paper I authored from my undergraduate research assistant work in wireless telecommunications.', tags: 'Research, LaTeX, Overleaf, Python, C'},
+    {title: 'Python for Mechanical and Aerospace Engineering Portfolio', description: 'A portfolio of Python work applied to mechanical and aerospace engineering problems.', tags: 'Python', link: 'https://github.com/LDuran1116/Python-for-Mechanical-and-Aerospace-Engineering-Portfolio'}
+  ],
+  solidworks: [],
+  catia: [],
+  python: [
+    {title: 'Python for Mechanical and Aerospace Engineering Portfolio', description: 'A portfolio of Python work applied to mechanical and aerospace engineering problems.', tags: 'Python', link: 'https://github.com/LDuran1116/Python-for-Mechanical-and-Aerospace-Engineering-Portfolio'}
+  ],
+  java: [],
+  matlab: [],
+  ansys: [],
+  certifications: []
+};
+
+document.querySelectorAll('.grid[data-key]').forEach(function(el){
+  var items = projects[el.dataset.key] || [];
+  if(!items.length){
+    el.innerHTML = '<div class="empty"><strong>Projects coming soon</strong>Work in this area will be posted here.</div>';
+    return;
+  }
+  items.forEach(function(p){
+    var c = document.createElement('article');
+    c.className = 'card';
+    var h = document.createElement('h3'); h.textContent = p.title; c.appendChild(h);
+    var d = document.createElement('p'); d.textContent = p.description || ''; c.appendChild(d);
+    if(p.tags){ var t = document.createElement('div'); t.className = 'tags'; t.textContent = p.tags; c.appendChild(t); }
+    if(p.link){ var a = document.createElement('a'); a.className = 'more'; a.href = p.link; a.rel = 'noopener'; a.textContent = 'View project'; c.appendChild(a); }
+    el.appendChild(c);
+  });
+});
+</script>
+</body>
+</html>
